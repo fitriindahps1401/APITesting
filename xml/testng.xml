@@ -1,0 +1,18 @@
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="API Suite">
+    <test name="GET Scenario">
+        <classes>
+            <class name="testng.TestGetRequest" />
+        </classes>
+    </test>
+    <test name="POST Scenario">
+        <classes>
+            <class name="testng.TestPostRequest" />
+        </classes>
+    </test>
+    <test name="Cucumber BDD Scenario">
+        <classes>
+            <class name="cucumber.runner.CucumberRunner" />
+        </classes>
+    </test>
+</suite>

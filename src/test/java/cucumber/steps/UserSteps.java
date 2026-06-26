@@ -186,7 +186,7 @@ public class UserSteps {
 
             case "1. Confirm that the HTTP status code indicates a successful deletion":
                 System.out.println("-> Verifikasi 1: Memeriksa HTTP Status Code...");
-                // Memastikan status code mengembalikan nilai 200 OK
+
                 response.then().statusCode(200);
                 System.out.println("LOG SUCCESS: Status Code sesuai, yaitu 200 OK.");
                 break;
@@ -194,11 +194,9 @@ public class UserSteps {
             case "2. Verify the response body to ensure it matches the expected result":
                 System.out.println("-> Verifikasi 2: Memeriksa isi Response Body Kosong...");
 
-                // CARA AMAN: Ambil string respons mentah dan pastikan isinya kurung kurawal kosong
                 String responseBodyString = response.getBody().asString().trim();
                 System.out.println("DEBUG LOG - Isi asli body: " + responseBodyString);
 
-                // Lakukan asersi Java standar untuk memastikan string adalah "{}"
                 if (!responseBodyString.equals("{}")) {
                     throw new AssertionError("Response body tidak kosong! Aktual: " + responseBodyString);
                 }
@@ -211,7 +209,7 @@ public class UserSteps {
                 response.then().statusCode(200);
 
                 try {
-                    // Membaca file delete_post_schema.json dari classpath main/resources
+
                     InputStream schemaStream = getClass().getClassLoader()
                             .getResourceAsStream("data/Payloaddelete.json");
 
@@ -265,7 +263,6 @@ public class UserSteps {
 
             case "1. Verify the response data to ensure that the updated values match":
                 System.out.println("-> Verifikasi 1: Memeriksa Kesesuaian Nilai Field Data...");
-                // Memastikan status code 200 OK dan semua field yang diupdate nilainya cocok
                 response.then()
                         .statusCode(200)
                         .body("title", is("Updated Post Title"))
@@ -279,7 +276,7 @@ public class UserSteps {
                 response.then().statusCode(200);
 
                 try {
-                    // Membaca file update_post_schema.json dari classpath main/resources
+
                     InputStream schemaStream = getClass().getClassLoader()
                             .getResourceAsStream("data/Payloadupdate.json");
 
@@ -302,4 +299,5 @@ public class UserSteps {
                 throw new IllegalArgumentException("Assertion type aksi PUT tidak dikenali: " + assertionType);
         }
     }
+
 }

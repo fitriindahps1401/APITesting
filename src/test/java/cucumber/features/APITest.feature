@@ -22,7 +22,7 @@ Feature: User API testing with Cucumber BDD
       | 2. Use a loop function to verify each post in the response data      |
       | 3. Validate the response against the expected JSON Schema             |
 
-  Scenario Outline: [E2E] Verify complete lifecycle for deleting a post 
+  Scenario Outline: [E2E] Verify complete lifecycle for deleting a post
     Given User sets the API request connection for deleting a post
     When User sends a DELETE request to the "/posts/1" endpoint
     Then The API delete response must match the expected verification for "<assertion_type>"

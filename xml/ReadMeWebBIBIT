@@ -1,0 +1,34 @@
+# 📘 SETUP PROCESS DOCUMENTATION: WEB AUTOMATION TESTING WITH REMOTE BROWSER
+
+Dokumen ini berfungsi sebagai panduan operasional bagi tim QA untuk melakukan konfigurasi lingkungan (*environment setup*) dan mengeksekusi pengujian otomatisasi antarmuka (UI Testing) pada web Bibit menggunakan **IntelliJ IDEA**, **Cucumber BDD Framework (Java)**, dan metode **Remote Active Browser**.
+
+---
+
+## 📑 1. Pendahuluan & Latar Belakang
+Aplikasi Web Bibit memiliki proteksi keamanan yang ketat (seperti Cloudflare, Captcha, dan OTP) yang sering kali memblokir aktivitas bot otomatisasi jika browser dibuka dari keadaan bersih (*clean state*).
+
+Untuk mengatasi kendala ini, proyek ini diimplementasikan menggunakan teknik **Remote Active Browser (Remote Debugging)**. Selenium akan langsung menempel (*attach*) ke sesi Google Chrome aktif yang sudah kamu pakai untuk login secara manual, sehingga pengujian berjalan dengan stabil dan kebal terhadap blokade keamanan.
+
+---
+
+## 🛠️ 2. Prasyarat & Spesifikasi Teknologi
+Sebelum memulai, pastikan perangkat lokal kamu sudah terpasang komponen berikut:
+* **IDE:** IntelliJ IDEA (Community atau Ultimate Edition)
+* **Bahasa Pemrograman:** Java JDK 17 atau yang terbaru
+* **Build Tool:** Apache Maven
+* **Browser:** Google Chrome (Versi terbaru)
+* **Driver Otomatisasi:** Selenium WebDriver 4.x
+* **Framework BDD:** Cucumber Java & Cucumber TestNG
+
+---
+
+## 🚀 3. Langkah-Langkah Konfigurasi Lingkungan
+
+### Langkah 3.1: Menjalankan Google Chrome dalam Mode Debugging
+Kamu wajib membuka Google Chrome menggunakan port khusus (`9222`) melalui terminal sebelum menjalankan *script* testing.
+
+1. Tutup seluruh aplikasi Google Chrome yang sedang aktif di komputermu melalui *Task Manager* agar tidak ada sesi yang menggantung.
+2. Buka **Command Prompt (CMD)** di Windows.
+3. Masukkan perintah berikut dan tekan **Enter**:
+   ```cmd
+   "C:\Program Files\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222 --user-data-dir="C:\chrome_debug_profile"
